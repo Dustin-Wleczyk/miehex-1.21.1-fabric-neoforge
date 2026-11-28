@@ -1,0 +1,14 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.148' apply false
+    id 'org.jetbrains.kotlin.jvm' version '2.3.0' apply false
+}
+subprojects {
+    group = 'cn.xm1221.miehex'
+    version = '1.0.5+26.3.1'
+    repositories {
+        maven { url = uri(providers.gradleProperty('hexLocalMaven').get()) }
+        maven { url = 'https://thedarkcolour.github.io/KotlinForForge/' }
+        mavenCentral()
+    }
+}
+project(':miehex').evaluationDependsOn(':miehex-common')

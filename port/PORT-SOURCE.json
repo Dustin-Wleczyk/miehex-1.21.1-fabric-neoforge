@@ -1,0 +1,17 @@
+{
+  "upstream": "https://github.com/xm1221/miehex-1.21.1-fabric-neoforge.git",
+  "pinned_revision": "76b497dffe57a586d0736ee1b1936524570de18e",
+  "original_notice_files": {
+    "LICENSE": "5e44b0351b58eb326d12498357346c2926de213adb23c7fc0c3fe751d297467b"
+  },
+  "target": {
+    "minecraft": "26.3",
+    "neoforge": "26.3.0.98",
+    "java": 25
+  },
+  "reference_rc3_jar": "miehex-1.0.5+26.3.1.dev.sha256-b76132b842e6.jar",
+  "reference_rc3_sha256": "b76132b842e63a2a784757c08756ca4c5893a22c0957fbdbf6569b57b3778ce0",
+  "upstream_author_attribution": "xm1221 (2026)",
+  "locked_input_manifest": "dependency-lock.json",
+  "additional_packaged_notices": []
+}

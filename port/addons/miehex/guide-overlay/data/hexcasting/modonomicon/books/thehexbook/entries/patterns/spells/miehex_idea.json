@@ -1,0 +1,83 @@
+{
+  "category": "hexcasting:patterns/spells",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:book"
+  },
+  "id": "hexcasting:patterns/spells/miehex_idea",
+  "name": "miehex.entry.idea",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_0",
+      "text": "guide.miehex.patterns.spells.idea.0.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "miehex:new_idea",
+      "input": "",
+      "op_id": "miehex:new_idea",
+      "output": "guide.miehex.patterns.spells.idea.1.output",
+      "text": "guide.miehex.patterns.spells.idea.1.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "miehex:idea_get",
+      "input": "guide.miehex.patterns.spells.idea.2.input",
+      "op_id": "miehex:idea_get",
+      "output": "guide.miehex.patterns.spells.idea.2.output",
+      "text": "guide.miehex.patterns.spells.idea.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "miehex:summon_idea_entity",
+      "input": "guide.miehex.patterns.spells.idea.3.input",
+      "op_id": "miehex:summon_idea_entity",
+      "output": "",
+      "text": "guide.miehex.patterns.spells.idea.3.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "miehex:idea_modify",
+      "input": "guide.miehex.patterns.spells.idea.4.input",
+      "op_id": "miehex:idea_modify",
+      "output": "guide.miehex.patterns.spells.idea.4.output",
+      "text": "guide.miehex.patterns.spells.idea.4.text",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 14,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

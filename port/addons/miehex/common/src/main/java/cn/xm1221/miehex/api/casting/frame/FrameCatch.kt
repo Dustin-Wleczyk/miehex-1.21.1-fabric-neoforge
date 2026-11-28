@@ -1,0 +1,109 @@
+package cn.xm1221.miehex.api.casting.frame
+
+import at.petrak.hexcasting.api.casting.eval.CastResult
+import at.petrak.hexcasting.api.casting.eval.ResolvedPatternType
+import at.petrak.hexcasting.api.casting.eval.sideeffects.OperatorSideEffect
+import at.petrak.hexcasting.api.casting.eval.vm.CastingVM
+import at.petrak.hexcasting.api.casting.eval.vm.ContinuationFrame
+import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation
+import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation.NotDone
+import at.petrak.hexcasting.api.casting.iota.Iota
+import at.petrak.hexcasting.api.casting.iota.NullIota
+import at.petrak.hexcasting.api.casting.math.HexDir
+import at.petrak.hexcasting.api.casting.math.HexPattern
+import at.petrak.hexcasting.api.casting.mishaps.Mishap
+import at.petrak.hexcasting.api.utils.TreeList
+import at.petrak.hexcasting.common.lib.hex.HexEvalSounds
+import cn.xm1221.miehex.api.casting.mishap.MishapThrow
+import cn.xm1221.miehex.iota.MishapIota
+import com.mojang.serialization.MapCodec
+import net.minecraft.ChatFormatting
+import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.network.chat.Component
+import net.minecraft.network.codec.StreamCodec
+import net.minecraft.server.level.ServerLevel
+
+
+class FrameCatch: ContinuationFrame {
+    override val type: ContinuationFrame.Type<*>
+        get() = TYPE
+
+    override fun evaluate(
+        continuation: SpellContinuation,
+        level: ServerLevel,
+        harness: CastingVM
+    ): CastResult {
+        return CastResult(
+            NullIota(),
+            continuation,
+            null,
+            listOf(),
+            ResolvedPatternType.EVALUATED,
+            HexEvalSounds.NOTHING.get(),
+        )
+    }
+
+
+    override fun breakDownwards(stack: TreeList<Iota>)= true to stack;
+
+    override fun size(): Int {
+        return 0
+    }
+
+
+
+    companion object {
+        @JvmStatic
+        fun handleMishapCatch(
+            iota: Iota,
+            harness: CastingVM,
+            level: ServerLevel,
+            cont: SpellContinuation,
+            result: CastResult
+        ): CastResult? {
+            if (result.resolutionType.success) return null
+            val target = findPoint(cont) ?: return null
+            val mishap = result.sideEffects.filterIsInstance<OperatorSideEffect.DoMishap>()
+                .firstOrNull()?.mishap ?: return null
+            val stack = harness.image.stack.toMutableList()
+            if (mishap is MishapThrow) {
+                if (stack.lastOrNull() != mishap.iota) stack.add(mishap.iota)
+            } else {
+                val context = Mishap.Context(
+                    HexPattern.fromAngleString("", HexDir.NORTH_EAST),
+                    Component.translatable("miehex.catch.mishap").withStyle(ChatFormatting.DARK_PURPLE),
+                )
+                stack.add(MishapIota(mishap, mishap.errorMessageWithName(harness.env, context)))
+            }
+            val image = harness.image.copy(stack = TreeList.from(stack))
+            return CastResult(
+                NullIota(), target, image, listOf(), ResolvedPatternType.EVALUATED, HexEvalSounds.MISHAP.get(),
+            )
+        }
+
+        @JvmStatic
+        fun findPoint(cont:SpellContinuation): NotDone? {
+            var newCont = cont
+            while (newCont is NotDone) {
+                if (newCont.frame is FrameCatch) {
+                    return newCont
+                }
+                else
+                    newCont = newCont.next
+            }
+            return null
+        }
+        @JvmField
+        val TYPE: ContinuationFrame.Type<FrameCatch> = object : ContinuationFrame.Type<FrameCatch> {
+            val CODEC = MapCodec.unit(FrameCatch())
+            val STREAM_CODEC = StreamCodec.unit<RegistryFriendlyByteBuf, FrameCatch>(FrameCatch())
+
+            override fun codec(): MapCodec<FrameCatch> =
+                CODEC
+
+            override fun streamCodec(): StreamCodec<RegistryFriendlyByteBuf, FrameCatch> =
+                STREAM_CODEC
+
+        }
+    }
+}

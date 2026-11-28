@@ -1,0 +1,70 @@
+{
+  "category": "hexcasting:patterns/spells",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:enchanted_book"
+  },
+  "id": "hexcasting:patterns/spells/miehex_enchant",
+  "name": "miehex.entry.enchant",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_0",
+      "text": "guide.miehex.patterns.spells.enchant.0.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "miehex:get_enchant",
+      "input": "guide.miehex.patterns.spells.enchant.1.input",
+      "op_id": "miehex:get_enchant",
+      "output": "guide.miehex.patterns.spells.enchant.1.output",
+      "text": "guide.miehex.patterns.spells.enchant.1.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "miehex:enchant",
+      "input": "guide.miehex.patterns.spells.enchant.2.input",
+      "op_id": "miehex:enchant",
+      "output": "",
+      "text": "guide.miehex.patterns.spells.enchant.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "miehex:enchant_add",
+      "input": "guide.miehex.patterns.spells.enchant.3.input",
+      "op_id": "miehex:enchant_add",
+      "output": "guide.miehex.patterns.spells.enchant.3.output",
+      "text": "guide.miehex.patterns.spells.enchant.3.text",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 13,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

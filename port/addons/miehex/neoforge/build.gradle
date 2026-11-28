@@ -1,0 +1,30 @@
+plugins {
+    id 'java-library'
+    id 'org.jetbrains.kotlin.jvm'
+    id 'net.neoforged.moddev'
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+kotlin { jvmToolchain(25) }
+neoForge { version = '26.3.0.98' }
+dependencies {
+    implementation project(':miehex-common')
+    compileOnly('at.petrak.hexcasting:hexcasting:' + hexcasting_version)
+    compileOnly('cn.xm1221.MieLib:mielib-neoforge:' + mielib_version)
+    compileOnly 'thedarkcolour:kotlinforforge-neoforge:6.4.0'
+}
+sourceSets.main.resources.srcDir project(':miehex-common').file('src/main/resources')
+sourceSets.main.resources.exclude 'architectury.common.json'
+tasks.named('processResources', ProcessResources) {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(version: project.version)
+    }
+}
+tasks.named('jar', Jar) {
+    from project(':miehex-common').sourceSets.main.output.classesDirs
+    from rootProject.file('addons/miehex/LICENSE')
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+apply from: rootProject.file('gradle/json-resources.gradle')
+
+apply from: rootProject.file('gradle/guide-overlay.gradle')
