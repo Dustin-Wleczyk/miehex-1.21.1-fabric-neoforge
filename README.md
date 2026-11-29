@@ -30,8 +30,8 @@ No addon-specific optional loader dependencies are declared.
 
 ### Pinned local build and verification inputs
 
-- `at.petrak.hexcasting:hexcasting:1.0.0-dev.551b2deca384` (pinned-base)
-- `cn.xm1221.MieLib:mielib-neoforge:0.0.3+26.3.1.sha256-014bed3d5f99` (miehex-runtime)
+- `at.petrak.hexcasting:hexcasting:1.0.0+26.3.r34.e4eb6b46ee9b` (pinned-base)
+- `cn.xm1221.MieLib:mielib-neoforge:0.0.3+26.3.1.r34.c3035d407a53` (miehex-runtime)
 
 ## Notices
 
@@ -42,3 +42,7 @@ The original notice and upstream authoring files are retained at their original 
 
 # miehex-1.21.1-fabric-neoforge
 An addon for HexMods
+
+## Build inputs from public sources
+
+To prepare the locked dependencies from public sources, use the [Hex Casting bootstrap](https://github.com/Dustin-Wleczyk/HexMod/blob/neoforge-26.3/port/README.md#build-from-source) with this port and its producer checkouts. Pass its Maven directory to the documented wrapper command.
